@@ -1,0 +1,222 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.controllers.ExportVoucherController"
+            style="-fx-background-color: #f1f5f9;">
+
+    <children>
+        <VBox spacing="16" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0"
+              AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0">
+
+            <!-- HEADER -->
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="📤  Exporter les vouchers"
+                           style="-fx-font-size: 26px; -fx-font-weight: 800; -fx-text-fill: #0f172a;"/>
+                    <Label text="Filtrez, sélectionnez et exportez vos vouchers avec QR Code."
+                           style="-fx-font-size: 13px; -fx-text-fill: #64748b;"/>
+                </VBox>
+                <Button text="🔄  Rafraîchir" onAction="#rafraichir" prefHeight="40"
+                        style="-fx-background-color: white; -fx-text-fill: #475569;
+                               -fx-font-weight: 600; -fx-font-size: 13px; -fx-background-radius: 10;
+                               -fx-cursor: hand; -fx-border-color: #e2e8f0; -fx-border-radius: 10; -fx-border-width: 1.5;"/>
+            </HBox>
+
+            <!-- BARRE DE FILTRES -->
+            <HBox spacing="12" alignment="CENTER_LEFT"
+                  style="-fx-background-color: white; -fx-background-radius: 14; -fx-padding: 16 20;
+                         -fx-border-color: #e2e8f0; -fx-border-radius: 14; -fx-border-width: 1;">
+
+                <Label text="🔍  Filtres :"
+                       style="-fx-font-size: 13px; -fx-font-weight: 700; -fx-text-fill: #374151;"/>
+
+                <!-- Filtre client -->
+                <VBox spacing="4">
+                    <Label text="Client (nom ou réf.)"
+                           style="-fx-font-size: 11px; -fx-font-weight: 600; -fx-text-fill: #64748b;"/>
+                    <TextField fx:id="filtreClient" promptText="Ex : Dupont ou 3"
+                               prefWidth="160" prefHeight="36"
+                               style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0;
+                                      -fx-border-width: 1.5; -fx-border-radius: 8; -fx-background-radius: 8;
+                                      -fx-padding: 6 10; -fx-font-size: 13px;"/>
+                </VBox>
+
+                <!-- Filtre date expiration -->
+                <VBox spacing="4">
+                    <Label text="Date expiration"
+                           style="-fx-font-size: 11px; -fx-font-weight: 600; -fx-text-fill: #64748b;"/>
+                    <DatePicker fx:id="filtreDate" prefWidth="150" prefHeight="36"
+                                style="-fx-border-radius: 8; -fx-border-color: #e2e8f0; -fx-border-width: 1.5;"/>
+                </VBox>
+
+                <!-- Filtre statut -->
+                <VBox spacing="4">
+                    <Label text="Statut"
+                           style="-fx-font-size: 11px; -fx-font-weight: 600; -fx-text-fill: #64748b;"/>
+                    <ComboBox fx:id="filtreStatut" prefWidth="120" prefHeight="36"
+                              style="-fx-background-radius: 8; -fx-border-radius: 8;
+                                     -fx-border-color: #e2e8f0; -fx-border-width: 1.5; -fx-font-size: 13px;"/>
+                </VBox>
+
+                <!-- Boutons filtre -->
+                <VBox spacing="4">
+                    <Label text=" " style="-fx-font-size: 11px;"/>
+                    <HBox spacing="8">
+                        <Button text="Filtrer" onAction="#appliquerFiltres" prefHeight="36"
+                                style="-fx-background-color: #1e3a5f; -fx-text-fill: white;
+                                       -fx-font-weight: 700; -fx-font-size: 12px; -fx-background-radius: 8;
+                                       -fx-cursor: hand; -fx-padding: 0 16;"/>
+                        <Button text="Réinitialiser" onAction="#reinitialiserFiltres" prefHeight="36"
+                                style="-fx-background-color: #f1f5f9; -fx-text-fill: #475569;
+                                       -fx-font-weight: 600; -fx-font-size: 12px; -fx-background-radius: 8;
+                                       -fx-cursor: hand; -fx-border-color: #cbd5e1; -fx-border-radius: 8;
+                                       -fx-border-width: 1.5; -fx-padding: 0 12;"/>
+                    </HBox>
+                </VBox>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Compteur résultats -->
+                <Label fx:id="compteurLabel" text="— résultat(s)"
+                       style="-fx-font-size: 12px; -fx-text-fill: #94a3b8; -fx-font-weight: 600;"/>
+            </HBox>
+
+            <!-- CONTENU PRINCIPAL -->
+            <HBox spacing="16" VBox.vgrow="ALWAYS">
+
+                <!-- COLONNE GAUCHE : TABLE -->
+                <VBox spacing="12" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 20;
+                             -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.07), 14, 0, 0, 4);
+                             -fx-border-color: #e2e8f0; -fx-border-radius: 16; -fx-border-width: 1;">
+
+                    <!-- Barre sélection -->
+                    <HBox spacing="12" alignment="CENTER_LEFT">
+                        <CheckBox fx:id="checkTout" onAction="#toggleTout"
+                                  style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #374151;"/>
+                        <Label text="Tout sélectionner"
+                               style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #374151;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="selectionLabel" text="0 sélectionné(s)"
+                               style="-fx-font-size: 12px; -fx-text-fill: #2563eb; -fx-font-weight: 700;"/>
+                    </HBox>
+
+                    <Separator style="-fx-background-color: #f1f5f9;"/>
+
+                    <TableView fx:id="tableVouchers" VBox.vgrow="ALWAYS" prefHeight="340"
+                               style="-fx-background-radius: 12; -fx-border-color: #e2e8f0;
+                                      -fx-border-radius: 12; -fx-border-width: 1;">
+                        <columns>
+                            <TableColumn fx:id="colCheck"          text=""             prefWidth="40"/>
+                            <TableColumn fx:id="colRefVoucher"     text="Référence"    prefWidth="150"/>
+                            <TableColumn fx:id="colNomClient"      text="Client"       prefWidth="130"/>
+                            <TableColumn fx:id="colValeur"         text="Valeur (Rs)"  prefWidth="85"/>
+                            <TableColumn fx:id="colDateExpiration" text="Expiration"   prefWidth="100"/>
+                            <TableColumn fx:id="colStatut"         text="Statut"       prefWidth="80"/>
+                        </columns>
+                    </TableView>
+
+                    <!-- Boutons export bas -->
+                    <HBox spacing="10">
+                        <Button text="💾  Exporter la sélection"
+                                onAction="#exporterSelection"
+                                prefHeight="42" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                                style="-fx-background-color: #1e3a5f; -fx-text-fill: white;
+                                       -fx-font-weight: 700; -fx-font-size: 13px; -fx-background-radius: 10;
+                                       -fx-cursor: hand;
+                                       -fx-effect: dropshadow(gaussian, rgba(30,58,95,0.3), 8, 0, 0, 3);"/>
+                        <Button text="📦  Exporter les filtrés"
+                                onAction="#exporterFiltres"
+                                prefHeight="42" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+                                style="-fx-background-color: #f0fdf4; -fx-text-fill: #059669;
+                                       -fx-font-weight: 700; -fx-font-size: 13px; -fx-background-radius: 10;
+                                       -fx-cursor: hand; -fx-border-color: #bbf7d0;
+                                       -fx-border-radius: 10; -fx-border-width: 1.5;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- COLONNE DROITE : APERÇU -->
+                <VBox spacing="14" prefWidth="260"
+                      style="-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 20;
+                             -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.07), 14, 0, 0, 4);
+                             -fx-border-color: #e2e8f0; -fx-border-radius: 16; -fx-border-width: 1;">
+
+                    <Label text="Aperçu"
+                           style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+                    <Separator style="-fx-background-color: #f1f5f9;"/>
+
+                    <VBox alignment="CENTER" spacing="6"
+                          style="-fx-background-color: #f8fafc; -fx-background-radius: 10;
+                                 -fx-padding: 12; -fx-border-color: #e2e8f0;
+                                 -fx-border-radius: 10; -fx-border-width: 1;">
+                        <ImageView fx:id="qrPreview" fitWidth="180" fitHeight="180" preserveRatio="true"/>
+                        <Label text="QR Code" style="-fx-font-size: 10px; -fx-text-fill: #94a3b8;"/>
+                    </VBox>
+
+                    <VBox spacing="8">
+                        <VBox spacing="2">
+                            <Label text="RÉFÉRENCE"
+                                   style="-fx-font-size: 10px; -fx-font-weight: 700; -fx-text-fill: #94a3b8;"/>
+                            <Label fx:id="refVoucherLabel" text="—"
+                                   style="-fx-font-size: 12px; -fx-font-weight: 700; -fx-text-fill: #0f172a;
+                                          -fx-font-family: 'Courier New';"/>
+                        </VBox>
+                        <VBox spacing="2">
+                            <Label text="VALEUR"
+                                   style="-fx-font-size: 10px; -fx-font-weight: 700; -fx-text-fill: #94a3b8;"/>
+                            <Label fx:id="valeurLabel" text="—"
+                                   style="-fx-font-size: 20px; -fx-font-weight: 800; -fx-text-fill: #1e3a5f;"/>
+                        </VBox>
+                        <VBox spacing="2">
+                            <Label text="CLIENT"
+                                   style="-fx-font-size: 10px; -fx-font-weight: 700; -fx-text-fill: #94a3b8;"/>
+                            <Label fx:id="nomClientLabel" text="—"
+                                   style="-fx-font-size: 13px; -fx-text-fill: #374151;"/>
+                        </VBox>
+                        <VBox spacing="2">
+                            <Label text="EXPIRE LE"
+                                   style="-fx-font-size: 10px; -fx-font-weight: 700; -fx-text-fill: #94a3b8;"/>
+                            <Label fx:id="expirationLabel" text="—"
+                                   style="-fx-font-size: 13px; -fx-text-fill: #374151;"/>
+                        </VBox>
+                        <VBox spacing="2">
+                            <Label text="STATUT"
+                                   style="-fx-font-size: 10px; -fx-font-weight: 700; -fx-text-fill: #94a3b8;"/>
+                            <Label fx:id="statutLabel" text="—"
+                                   style="-fx-font-size: 13px; -fx-font-weight: 700; -fx-text-fill: #64748b;"/>
+                        </VBox>
+                    </VBox>
+
+                    <Region VBox.vgrow="ALWAYS"/>
+
+                    <Button text="💾  Exporter ce voucher"
+                            onAction="#exporterVoucher"
+                            prefHeight="42" maxWidth="Infinity"
+                            style="-fx-background-color: #1e3a5f; -fx-text-fill: white;
+                                   -fx-font-weight: 700; -fx-font-size: 13px; -fx-background-radius: 10;
+                                   -fx-cursor: hand;
+                                   -fx-effect: dropshadow(gaussian, rgba(30,58,95,0.3), 8, 0, 0, 3);"/>
+                </VBox>
+
+            </HBox>
+
+        </VBox>
+    </children>
+</AnchorPane>

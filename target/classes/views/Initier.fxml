@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.controllers.InitierController"
+            style="-fx-background-color: #f1f5f9;">
+
+    <children>
+        <VBox spacing="20" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0"
+              AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0">
+
+            <!-- HEADER -->
+            <VBox spacing="4">
+                <Label text="✏️  Initier une demande"
+                       style="-fx-font-size: 26px; -fx-font-weight: 800; -fx-text-fill: #0f172a;"/>
+                <Label text="Créez une nouvelle demande de vouchers pour un client."
+                       style="-fx-font-size: 13px; -fx-text-fill: #64748b;"/>
+            </VBox>
+
+            <!-- FORM CARD -->
+            <VBox spacing="22"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 16;
+                         -fx-padding: 30;
+                         -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.07), 14, 0, 0, 4);
+                         -fx-border-color: #e2e8f0;
+                         -fx-border-radius: 16;
+                         -fx-border-width: 1;">
+
+                <Label text="Informations de la demande"
+                       style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+
+                <Separator style="-fx-background-color: #f1f5f9;"/>
+
+                <!-- NOM DU CLIENT -->
+                <VBox spacing="7">
+                    <Label text="Client" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #374151;"/>
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="clientNameField"
+                                   promptText="Sélectionnez ou recherchez un client..."
+                                   prefHeight="42"
+                                   style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0;
+                                          -fx-border-width: 1.5; -fx-border-radius: 10; -fx-background-radius: 10;
+                                          -fx-padding: 9 12; -fx-font-size: 13px;"
+                                   HBox.hgrow="ALWAYS"/>
+
+                        <Button fx:id="dropdownButton" text="▼  Liste"
+                                prefHeight="42"
+                                style="-fx-background-color: #1e3a5f; -fx-text-fill: white;
+                                       -fx-font-weight: 700; -fx-font-size: 12px;
+                                       -fx-background-radius: 10; -fx-cursor: hand; -fx-padding: 0 18;"/>
+
+                        <Button fx:id="searchButton" text="🔍  Rechercher"
+                                prefHeight="42"
+                                style="-fx-background-color: #2563eb; -fx-text-fill: white;
+                                       -fx-font-weight: 700; -fx-font-size: 12px;
+                                       -fx-background-radius: 10; -fx-cursor: hand; -fx-padding: 0 18;"/>
+
+                        <Button fx:id="addClientButton" text="＋  Nouveau client"
+                                prefHeight="42"
+                                style="-fx-background-color: #059669; -fx-text-fill: white;
+                                       -fx-font-weight: 700; -fx-font-size: 12px;
+                                       -fx-background-radius: 10; -fx-cursor: hand; -fx-padding: 0 18;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- LIGNE 2: VALEUR + NOMBRE -->
+                <HBox spacing="20">
+                    <VBox spacing="7" HBox.hgrow="ALWAYS">
+                        <Label text="Valeur du voucher (Rs)"
+                               style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #374151;"/>
+                        <TextField fx:id="voucherValueField"
+                                   promptText="Ex : 500"
+                                   prefHeight="42"
+                                   style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0;
+                                          -fx-border-width: 1.5; -fx-border-radius: 10; -fx-background-radius: 10;
+                                          -fx-padding: 9 12; -fx-font-size: 13px;"/>
+                    </VBox>
+
+                    <VBox spacing="7" HBox.hgrow="ALWAYS">
+                        <Label text="Nombre de vouchers"
+                               style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #374151;"/>
+                        <TextField fx:id="voucherCountField"
+                                   promptText="Ex : 10"
+                                   prefHeight="42"
+                                   style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0;
+                                          -fx-border-width: 1.5; -fx-border-radius: 10; -fx-background-radius: 10;
+                                          -fx-padding: 9 12; -fx-font-size: 13px;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- DATE DE VALIDITÉ -->
+                <VBox spacing="7">
+                    <Label text="Date de validité (expiration)"
+                           style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #374151;"/>
+                    <DatePicker fx:id="validityDatePicker"
+                                prefWidth="280" prefHeight="42"
+                                style="-fx-background-radius: 10; -fx-border-radius: 10;
+                                       -fx-border-color: #e2e8f0; -fx-border-width: 1.5;"/>
+                </VBox>
+
+                <Separator style="-fx-background-color: #f1f5f9;"/>
+
+                <!-- BOUTON CRÉER -->
+                <HBox alignment="CENTER_RIGHT" spacing="12">
+                    <Button text="Annuler"
+                            prefHeight="44" prefWidth="130"
+                            style="-fx-background-color: #f1f5f9; -fx-text-fill: #475569;
+                                   -fx-font-weight: 600; -fx-font-size: 13px;
+                                   -fx-background-radius: 10; -fx-cursor: hand;
+                                   -fx-border-color: #cbd5e1; -fx-border-radius: 10; -fx-border-width: 1.5;"/>
+
+                    <Button text="✓  Créer la demande" fx:id="submitButton"
+                            prefHeight="44" prefWidth="200"
+                            style="-fx-background-color: #1e3a5f; -fx-text-fill: white;
+                                   -fx-font-size: 14px; -fx-font-weight: 700;
+                                   -fx-background-radius: 10; -fx-cursor: hand;
+                                   -fx-effect: dropshadow(gaussian, rgba(30,58,95,0.3), 8, 0, 0, 3);"/>
+                </HBox>
+
+            </VBox>
+        </VBox>
+    </children>
+</AnchorPane>

@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.controllers.MessagesController"
+            style="-fx-background-color: #f1f5f9;">
+
+    <children>
+        <VBox spacing="20" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0"
+              AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0">
+
+            <!-- HEADER -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="💬  Messagerie interne"
+                           style="-fx-font-size: 26px; -fx-font-weight: 800; -fx-text-fill: #0f172a;"/>
+                    <HBox spacing="6" alignment="CENTER_LEFT">
+                        <Label text="Connecté en tant que :"
+                               style="-fx-font-size: 13px; -fx-text-fill: #64748b;"/>
+                        <Label fx:id="userLabel" text="—"
+                               style="-fx-font-size: 13px; -fx-font-weight: 700; -fx-text-fill: #1e3a5f;"/>
+                    </HBox>
+                </VBox>
+                <Button text="🗑  Effacer"
+                        onAction="#effacerMessages"
+                        prefHeight="40"
+                        style="-fx-background-color: #fef2f2; -fx-text-fill: #dc2626;
+                               -fx-font-weight: 600; -fx-font-size: 12px;
+                               -fx-background-radius: 10; -fx-cursor: hand;
+                               -fx-border-color: #fecaca; -fx-border-radius: 10; -fx-border-width: 1.5;"/>
+            </HBox>
+
+            <!-- CHAT CARD -->
+            <VBox spacing="14" VBox.vgrow="ALWAYS"
+                  style="-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 24;
+                         -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.07), 14, 0, 0, 4);
+                         -fx-border-color: #e2e8f0; -fx-border-radius: 16; -fx-border-width: 1;">
+
+                <Label text="Fil de discussion"
+                       style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+                <Separator style="-fx-background-color: #f1f5f9;"/>
+
+                <TextArea fx:id="chatArea"
+                          VBox.vgrow="ALWAYS"
+                          prefHeight="350"
+                          style="-fx-background-color: #f8fafc;
+                                 -fx-border-color: #e2e8f0;
+                                 -fx-border-width: 1.5;
+                                 -fx-border-radius: 12;
+                                 -fx-background-radius: 12;
+                                 -fx-font-size: 13px;
+                                 -fx-font-family: 'Consolas', 'Monospace';
+                                 -fx-text-fill: #374151;
+                                 -fx-padding: 12;"/>
+
+                <!-- ZONE SAISIE -->
+                <HBox spacing="12" alignment="CENTER">
+                    <TextField fx:id="messageField"
+                               promptText="Tapez votre message..."
+                               prefHeight="44"
+                               HBox.hgrow="ALWAYS"
+                               style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0;
+                                      -fx-border-width: 1.5; -fx-border-radius: 10; -fx-background-radius: 10;
+                                      -fx-padding: 9 12; -fx-font-size: 13px;"/>
+                    <Button text="Envoyer ➤"
+                            onAction="#envoyerMessage"
+                            prefHeight="44" prefWidth="130"
+                            style="-fx-background-color: #1e3a5f; -fx-text-fill: white;
+                                   -fx-font-weight: 700; -fx-font-size: 13px;
+                                   -fx-background-radius: 10; -fx-cursor: hand;
+                                   -fx-effect: dropshadow(gaussian, rgba(30,58,95,0.3), 8, 0, 0, 3);"/>
+                </HBox>
+            </VBox>
+
+            <!-- NOTE BAS -->
+            <Label text="ℹ️  La persistance des messages en base de données sera disponible dans la prochaine version."
+                   style="-fx-font-size: 12px; -fx-text-fill: #94a3b8; -fx-padding: 0 4;"/>
+
+        </VBox>
+    </children>
+</AnchorPane>

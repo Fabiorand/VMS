@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17.0.2"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.controllers.AjoutClientController"
+            style="-fx-background-color: #f1f5f9;">
+
+    <children>
+        <VBox spacing="20" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0"
+              AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0">
+
+            <!-- HEADER -->
+            <VBox spacing="4">
+                <Label text="➕  Ajouter un client"
+                       style="-fx-font-size: 26px; -fx-font-weight: 800; -fx-text-fill: #0f172a;"/>
+                <Label text="Enregistrez un nouveau client dans le système."
+                       style="-fx-font-size: 13px; -fx-text-fill: #64748b;"/>
+            </VBox>
+
+            <!-- FORM CARD -->
+            <VBox spacing="22"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 16;
+                         -fx-padding: 30;
+                         -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.07), 14, 0, 0, 4);
+                         -fx-border-color: #e2e8f0;
+                         -fx-border-radius: 16;
+                         -fx-border-width: 1;">
+
+                <Label text="Informations du client"
+                       style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+
+                <Separator style="-fx-background-color: #f1f5f9;"/>
+
+                <!-- ROW 1: Nom + Email -->
+                <HBox spacing="20">
+                    <VBox spacing="7" HBox.hgrow="ALWAYS">
+                        <Label text="Nom complet"
+                               style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #374151;"/>
+                        <TextField fx:id="txtNom"
+                                   promptText="Jean Dupont"
+                                   prefHeight="42"
+                                   style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0;
+                                          -fx-border-width: 1.5; -fx-border-radius: 10; -fx-background-radius: 10;
+                                          -fx-padding: 9 12; -fx-font-size: 13px;"/>
+                    </VBox>
+                    <VBox spacing="7" HBox.hgrow="ALWAYS">
+                        <Label text="Adresse email"
+                               style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #374151;"/>
+                        <TextField fx:id="txtEmail"
+                                   promptText="jean@exemple.com"
+                                   prefHeight="42"
+                                   style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0;
+                                          -fx-border-width: 1.5; -fx-border-radius: 10; -fx-background-radius: 10;
+                                          -fx-padding: 9 12; -fx-font-size: 13px;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- ROW 2: Adresse + Téléphone -->
+                <HBox spacing="20">
+                    <VBox spacing="7" HBox.hgrow="ALWAYS">
+                        <Label text="Adresse"
+                               style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #374151;"/>
+                        <TextField fx:id="txtAdresse"
+                                   promptText="123 Rue de Paris"
+                                   prefHeight="42"
+                                   style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0;
+                                          -fx-border-width: 1.5; -fx-border-radius: 10; -fx-background-radius: 10;
+                                          -fx-padding: 9 12; -fx-font-size: 13px;"/>
+                    </VBox>
+                    <VBox spacing="7" HBox.hgrow="ALWAYS">
+                        <Label text="Téléphone"
+                               style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #374151;"/>
+                        <TextField fx:id="txtTelephone"
+                                   promptText="5912345678"
+                                   prefHeight="42"
+                                   style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0;
+                                          -fx-border-width: 1.5; -fx-border-radius: 10; -fx-background-radius: 10;
+                                          -fx-padding: 9 12; -fx-font-size: 13px;"/>
+                    </VBox>
+                </HBox>
+
+                <Separator style="-fx-background-color: #f1f5f9;"/>
+
+                <!-- BOUTONS -->
+                <HBox spacing="12" alignment="CENTER_RIGHT">
+                    <Button fx:id="btnCancel" text="Annuler"
+                            onAction="#cancelAction"
+                            prefHeight="44" prefWidth="130"
+                            style="-fx-background-color: #f1f5f9; -fx-text-fill: #475569;
+                                   -fx-font-weight: 600; -fx-font-size: 13px;
+                                   -fx-background-radius: 10; -fx-cursor: hand;
+                                   -fx-border-color: #cbd5e1; -fx-border-radius: 10; -fx-border-width: 1.5;"/>
+
+                    <Button fx:id="btnSave" text="✓  Enregistrer"
+                            onAction="#saveClient"
+                            prefHeight="44" prefWidth="170"
+                            style="-fx-background-color: #059669; -fx-text-fill: white;
+                                   -fx-font-weight: 700; -fx-font-size: 13px;
+                                   -fx-background-radius: 10; -fx-cursor: hand;
+                                   -fx-effect: dropshadow(gaussian, rgba(5,150,105,0.3), 8, 0, 0, 3);"/>
+                </HBox>
+
+            </VBox>
+        </VBox>
+    </children>
+</AnchorPane>

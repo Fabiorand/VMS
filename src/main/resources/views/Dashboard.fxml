@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.controllers.DashboardController"
+      styleClass="root"
+      stylesheets="@../styles/dashboard.css">
+
+    <!-- TOP BAR -->
+    <HBox styleClass="topbar" prefHeight="62" spacing="14" alignment="CENTER_RIGHT">
+        <Label text="⬡  VMS" styleClass="app-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <Label fx:id="userInfoLabel" text="Chargement..."
+               style="-fx-text-fill: rgba(255,255,255,0.9); -fx-font-size: 13px; -fx-font-weight: 600;"/>
+
+        <Button text="Déconnexion" styleClass="logout-btn" onAction="#handleLogout"/>
+
+        <padding>
+            <Insets right="20"/>
+        </padding>
+    </HBox>
+
+    <HBox VBox.vgrow="ALWAYS">
+
+        <!-- SIDEBAR GAUCHE BLANCHE -->
+        <ScrollPane fitToWidth="true" prefWidth="230" styleClass="sidebar" HBox.hgrow="NEVER">
+            <content>
+                <VBox spacing="2" styleClass="menu">
+                    <padding>
+                        <Insets top="16" right="10" bottom="16" left="10"/>
+                    </padding>
+
+                    <Label text="GÉNÉRAL" styleClass="menu-section"/>
+                    <Hyperlink fx:id="linkOverview" text="🏠  Vue d'ensemble" onAction="#goOverview" styleClass="menu-item"/>
+                    <Hyperlink fx:id="linkExport" text="📤  Exporter vouchers" onAction="#goExport" styleClass="menu-item"/>
+
+                    <Label text="VOUCHERS" styleClass="menu-section"/>
+                    <Hyperlink fx:id="linkInitier" text="✏️  Initier" onAction="#goInitier" styleClass="menu-item"/>
+                    <Hyperlink fx:id="linkValider" text="✅  Valider" onAction="#goValider" styleClass="menu-item"/>
+                    <Hyperlink fx:id="linkPaiement" text="💳  Paiement" onAction="#goPaiement" styleClass="menu-item"/>
+                    <Hyperlink fx:id="linkModifierVoucher" text="🎟️  Modifier" onAction="#goModifierVoucher" styleClass="menu-item"/>
+
+                    <Label text="UTILISATEURS" styleClass="menu-section"/>
+                    <Hyperlink fx:id="linkAddUser" text="➕  Ajouter" onAction="#goAddUser" styleClass="menu-item"/>
+                    <Hyperlink fx:id="linkEditUser" text="✏️  Modifier / Supprimer" onAction="#goEditUser" styleClass="menu-item"/>
+
+                    <Label text="CLIENTS" styleClass="menu-section"/>
+                    <Hyperlink fx:id="linkAddClient" text="➕  Ajouter" onAction="#goAddClient" styleClass="menu-item"/>
+                    <Hyperlink fx:id="linkEditClient" text="✏️  Modifier / Supprimer" onAction="#goEditClient" styleClass="menu-item"/>
+                </VBox>
+            </content>
+        </ScrollPane>
+
+        <!-- CONTENU CENTRAL -->
+        <ScrollPane fitToWidth="true" fitToHeight="true" styleClass="content-scroll" HBox.hgrow="ALWAYS">
+            <content>
+                <AnchorPane fx:id="contentArea" styleClass="content-area">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                </AnchorPane>
+            </content>
+        </ScrollPane>
+
+    </HBox>
+</VBox>

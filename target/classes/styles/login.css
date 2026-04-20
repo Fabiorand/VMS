@@ -1,0 +1,71 @@
+/* ===== VMS LOGIN CSS ===== */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+* {
+    -fx-font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+}
+
+.root {
+    -fx-background-color: #FFFFFF;
+}
+
+/* ---- LEFT PANE ---- */
+.left-pane {
+    -fx-background-color: linear-gradient(to bottom right, #1e3a5f, #2563eb, #3b82f6);
+}
+
+/* ---- RIGHT PANE ---- */
+.right-pane {
+    -fx-background-color: #FFFFFF;
+}
+
+.title {
+    -fx-font-size: 32px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #0f172a;
+}
+
+.subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #94a3b8;
+}
+
+/* ---- INPUTS ---- */
+.text-field, .password-field {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1.5px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 10 14;
+    -fx-font-size: 14px;
+    -fx-text-fill: #0f172a;
+    -fx-prompt-text-fill: #94a3b8;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-border-color: #2563eb;
+    -fx-background-color: #eff6ff;
+}
+
+/* ---- LOGIN BUTTON ---- */
+.login-btn {
+    -fx-background-color: linear-gradient(to right, #1e3a5f, #2563eb);
+    -fx-text-fill: white;
+    -fx-font-weight: 700;
+    -fx-font-size: 15px;
+    -fx-background-radius: 10px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.4), 10, 0, 0, 4);
+}
+
+.login-btn:hover {
+    -fx-background-color: linear-gradient(to right, #1e40af, #3b82f6);
+    -fx-effect: dropshadow(gaussian, rgba(37,99,235,0.55), 14, 0, 0, 6);
+}
+
+.check-box {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 13px;
+}

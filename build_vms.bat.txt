@@ -1,0 +1,73 @@
+@echo off
+cd /d "C:\Users\Asus\IdeaProjects\VMS"
+
+echo ========================================
+echo  1. Build Maven
+echo ========================================
+"C:\Program Files\JetBrains\IntelliJ IDEA 2025.2.1\plugins\maven\lib\maven3\bin\mvn.cmd" clean package -f pom.xml
+if %errorlevel% neq 0 (
+    echo ERREUR: Maven build echoue !
+    pause
+    exit /b 1
+)
+
+echo ========================================
+echo  2. Suppression anciens dossiers
+echo ========================================
+if exist target\custom-jre rmdir /S /Q target\custom-jre
+if exist target\input-app  rmdir /S /Q target\input-app
+if exist target\installer  rmdir /S /Q target\installer
+
+echo ========================================
+echo  3. Creation du JRE custom
+echo ========================================
+"C:\Users\Asus\.jdks\ms-17.0.17\bin\jlink" ^
+  --module-path "C:\Users\Asus\.jdks\ms-17.0.17\jmods" ^
+  --add-modules java.base,java.desktop,java.management,java.naming,java.scripting,java.security.jgss,java.security.sasl,java.sql,java.xml.crypto,jdk.jfr,jdk.unsupported,jdk.crypto.ec,jdk.crypto.cryptoki ^
+  --output target\custom-jre ^
+  --strip-debug ^
+  --compress=2 ^
+  --no-header-files ^
+  --no-man-pages
+if %errorlevel% neq 0 (
+    echo ERREUR: jlink echoue !
+    pause
+    exit /b 1
+)
+
+echo ========================================
+echo  4. Copie des certificats SSL
+echo ========================================
+copy "C:\Users\Asus\.jdks\ms-17.0.17\lib\security\cacerts" "target\custom-jre\lib\security\cacerts" /Y
+
+echo ========================================
+echo  5. Preparation input-app
+echo ========================================
+mkdir target\input-app
+copy target\VMS-fat.jar target\input-app\
+
+echo ========================================
+echo  6. Generation du .exe
+echo ========================================
+"C:\Users\Asus\.jdks\ms-17.0.17\bin\jpackage" ^
+  --type exe ^
+  --name "VMS" ^
+  --input target\input-app ^
+  --main-jar VMS-fat.jar ^
+  --main-class org.example.Launcher ^
+  --runtime-image target\custom-jre ^
+  --dest target\installer ^
+  --app-version 1.0.0 ^
+  --win-shortcut ^
+  --win-menu ^
+  --win-dir-chooser
+if %errorlevel% neq 0 (
+    echo ERREUR: jpackage echoue !
+    pause
+    exit /b 1
+)
+
+echo ========================================
+echo  SUCCES ! Le .exe est dans target\installer
+echo ========================================
+pause

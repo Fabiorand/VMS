@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.controllers.ModifierSupprimerUserController"
+            style="-fx-background-color: #f1f5f9;">
+
+    <children>
+        <VBox spacing="20" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0"
+              AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0">
+
+            <!-- HEADER -->
+            <VBox spacing="4">
+                <Label text="✏️  Gestion des utilisateurs"
+                       style="-fx-font-size: 26px; -fx-font-weight: 800; -fx-text-fill: #0f172a;"/>
+                <Label text="Sélectionnez un utilisateur dans la liste pour le modifier ou le supprimer."
+                       style="-fx-font-size: 13px; -fx-text-fill: #64748b;"/>
+            </VBox>
+
+            <!-- TABLE CARD -->
+            <VBox spacing="14"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 16;
+                         -fx-padding: 24;
+                         -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.07), 14, 0, 0, 4);
+                         -fx-border-color: #e2e8f0;
+                         -fx-border-radius: 16;
+                         -fx-border-width: 1;">
+
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="Liste des utilisateurs"
+                           style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="👤  Cliquez sur une ligne pour sélectionner"
+                           style="-fx-font-size: 12px; -fx-text-fill: #94a3b8;"/>
+                </HBox>
+
+                <Separator style="-fx-background-color: #f1f5f9;"/>
+
+                <TableView fx:id="tableUsers" prefHeight="240"
+                           style="-fx-background-radius: 12; -fx-border-color: #e2e8f0;
+                                  -fx-border-radius: 12; -fx-border-width: 1;">
+                    <columns>
+                        <TableColumn fx:id="colUsername" text="Username" prefWidth="150"/>
+                        <TableColumn fx:id="colNom" text="Nom" prefWidth="140"/>
+                        <TableColumn fx:id="colPrenom" text="Prénom" prefWidth="140"/>
+                        <TableColumn fx:id="colEmail" text="Email" prefWidth="200"/>
+                        <TableColumn fx:id="colRole" text="Rôle" prefWidth="120"/>
+                    </columns>
+                </TableView>
+            </VBox>
+
+            <!-- FORM CARD -->
+            <VBox spacing="20"
+                  style="-fx-background-color: white;
+                         -fx-background-radius: 16;
+                         -fx-padding: 26;
+                         -fx-effect: dropshadow(gaussian, rgba(15,23,42,0.07), 14, 0, 0, 4);
+                         -fx-border-color: #e2e8f0;
+                         -fx-border-radius: 16;
+                         -fx-border-width: 1;">
+
+                <Label text="Modifier les informations"
+                       style="-fx-font-size: 15px; -fx-font-weight: 700; -fx-text-fill: #1e293b;"/>
+
+                <Separator style="-fx-background-color: #f1f5f9;"/>
+
+                <!-- ROW 1 -->
+                <HBox spacing="20">
+                    <VBox spacing="7" HBox.hgrow="ALWAYS">
+                        <Label text="Username" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #374151;"/>
+                        <TextField fx:id="usernameField" prefHeight="42"
+                                   style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0;
+                                          -fx-border-width: 1.5; -fx-border-radius: 10; -fx-background-radius: 10;
+                                          -fx-padding: 9 12; -fx-font-size: 13px;"/>
+                    </VBox>
+                    <VBox spacing="7" HBox.hgrow="ALWAYS">
+                        <Label text="Rôle" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #374151;"/>
+                        <TextField fx:id="roleField" prefHeight="42"
+                                   style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0;
+                                          -fx-border-width: 1.5; -fx-border-radius: 10; -fx-background-radius: 10;
+                                          -fx-padding: 9 12; -fx-font-size: 13px;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- ROW 2 -->
+                <HBox spacing="20">
+                    <VBox spacing="7" HBox.hgrow="ALWAYS">
+                        <Label text="Nom" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #374151;"/>
+                        <TextField fx:id="nomField" prefHeight="42"
+                                   style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0;
+                                          -fx-border-width: 1.5; -fx-border-radius: 10; -fx-background-radius: 10;
+                                          -fx-padding: 9 12; -fx-font-size: 13px;"/>
+                    </VBox>
+                    <VBox spacing="7" HBox.hgrow="ALWAYS">
+                        <Label text="Prénom" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #374151;"/>
+                        <TextField fx:id="prenomField" prefHeight="42"
+                                   style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0;
+                                          -fx-border-width: 1.5; -fx-border-radius: 10; -fx-background-radius: 10;
+                                          -fx-padding: 9 12; -fx-font-size: 13px;"/>
+                    </VBox>
+                </HBox>
+
+                <!-- ROW 3 -->
+                <VBox spacing="7">
+                    <Label text="Email" style="-fx-font-size: 13px; -fx-font-weight: 600; -fx-text-fill: #374151;"/>
+                    <TextField fx:id="emailField" prefHeight="42"
+                               style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0;
+                                      -fx-border-width: 1.5; -fx-border-radius: 10; -fx-background-radius: 10;
+                                      -fx-padding: 9 12; -fx-font-size: 13px;"/>
+                </VBox>
+
+                <Separator style="-fx-background-color: #f1f5f9;"/>
+
+                <!-- BOUTONS -->
+                <HBox spacing="12" alignment="CENTER_RIGHT">
+                    <Button text="🗑  Supprimer"
+                            onAction="#supprimerUser"
+                            prefHeight="44" prefWidth="150"
+                            style="-fx-background-color: #fef2f2; -fx-text-fill: #dc2626;
+                                   -fx-font-weight: 700; -fx-font-size: 13px;
+                                   -fx-background-radius: 10; -fx-cursor: hand;
+                                   -fx-border-color: #fecaca; -fx-border-radius: 10; -fx-border-width: 1.5;"/>
+
+                    <Button text="✓  Enregistrer"
+                            onAction="#modifierUser"
+                            prefHeight="44" prefWidth="160"
+                            style="-fx-background-color: #1e3a5f; -fx-text-fill: white;
+                                   -fx-font-weight: 700; -fx-font-size: 13px;
+                                   -fx-background-radius: 10; -fx-cursor: hand;
+                                   -fx-effect: dropshadow(gaussian, rgba(30,58,95,0.3), 8, 0, 0, 3);"/>
+                </HBox>
+
+            </VBox>
+        </VBox>
+    </children>
+</AnchorPane>
